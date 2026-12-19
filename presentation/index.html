@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5F6F8;--paper:#FFFFFF;--ink:#111827;--muted:#6B7280;--muted-2:#6B7280;--border:#E2E5EC;--accent:#4F46E5;--accent-2:#4F46E5;--green:#059669;--coral:#DC2626;--amber:#F59E0B;--violet:#4F46E5;
-  --font-body:Manrope,'Segoe UI',system-ui,sans-serif;--font-mono:'JetBrains Mono',Consolas,Menlo,monospace;}
+  --ink2:#374151;--mut:#5B6472;--line:#E2E5EC;--indigo:#4F46E5;--indigo-soft:#EEF0FF;--warn:#B91C1C;--warn-soft:#FDECEC;--amber-soft:#FFF6E0;--good:#059669;--good-soft:#E6F6EF;--font-body:Manrope,'Segoe UI',system-ui,sans-serif;--font-mono:'JetBrains Mono',Consolas,Menlo,monospace;}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);font-family:var(--font-body);color:var(--ink);overflow:hidden}
 #stage{position:fixed;inset:0;display:block;overflow:hidden}
@@ -30,7 +31,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line
 h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin-top:12px}
 .display{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 .mono{font-family:'JetBrains Mono',Consolas,Menlo,monospace}
-.label{font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6B7280;font-weight:600}
+.label{font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5B6472;font-weight:600}
 em{font-style:italic;color:#4F46E5}
 .chip{display:inline-block;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
 .card{background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(17,24,39,.06)}
@@ -42,6 +43,7 @@ em{font-style:italic;color:#4F46E5}
 .row1.vis,.row2.vis,.row3.vis,.row4.vis{animation:rowin .4s ease both}
 @keyframes rowin{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:none}}
 .slide svg{font-family:Manrope,system-ui,sans-serif}
+@media print{.hint,#voice-btn,.counter,.progress{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #voice-btn{position:fixed;right:20px;top:16px;z-index:45;background:#111827;color:#F5F6F8;border:none;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:Manrope,sans-serif;box-shadow:0 8px 24px rgba(17,24,39,.25)}
 #voice-btn.playing{background:#F59E0B;color:#111827}
@@ -54,69 +56,64 @@ em{font-style:italic;color:#4F46E5}
 <div class="hint" id="hint"></div>
 <script>
 const INK='#111827',MUT='#6B7280',PAPER='#FFFFFF',BORD='#E2E5EC',ACC='#4F46E5',ACC2='#4F46E5',GRN='#059669',CORAL='#DC2626',AMBER='#F59E0B',VIO='#4F46E5';
+
 const slides=[
-/* 01 — Research plan · EPIC warp#26344 */
-{label:"01 Research plan · EPIC warp#26344", steps:3, html:`<div class="z"><div style="position:absolute;top:68px;left:88px;right:88px;display:flex;justify-content:space-between;" class="" data-appear="1"><span class="label">Research plan · EPIC warp#26344</span><span class="label">19 December 2026</span></div>
+/* 01 — Title */
+{label:"01 Title", steps:3, html:`<div class="z"><div style="position:absolute;top:68px;left:88px;right:88px;display:flex;justify-content:space-between;" class="" data-appear="1"><span class="label">Research plan · EPIC warp#26344</span><span class="label">19 December 2026</span></div>
   <div style="position:absolute;left:88px;top:236px;width:800px;">
     <h1 style="font-size:104px;">Merge-Train<br><em>Pipeline</em><br>Architecture</h1>
     <p class="" data-appear="2" style="font-size:21px;line-height:1.55;color:var(--ink2);margin-top:34px;max-width:620px;font-weight:500;">How work moves from the queue to main, three gated phases of research, and two designs — queue-native workers and stacked epic branches.</p>
-    <p class="label" data-appear="3" style="margin-top:26px;">Prepared for the project owner · private draft · talk track on N</p>
+    <p class="label" data-appear="3" style="margin-top:26px;">Prepared for the project owner · private draft · presenter view on P</p>
   </div>
-  <div data-appear="3" style="position:absolute;left:88px;right:88px;bottom:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #E2E5EC;padding-top:20px;">
-    <div style="padding-right:20px;"><div class="display" style="font-size:40px;line-height:1;">758</div><div style="font-size:13.5px;color:#6B7280;margin-top:6px;font-weight:600;">tickets triaged to exhaustion</div></div>
-    <div style="padding:0 20px;border-left:1px solid #E2E5EC;"><div class="display" style="font-size:40px;line-height:1;">322</div><div style="font-size:13.5px;color:#6B7280;margin-top:6px;font-weight:600;">distinct pull requests cited</div></div>
-    <div style="padding:0 20px;border-left:1px solid #E2E5EC;"><div class="display" style="font-size:40px;line-height:1;">10 → 4</div><div style="font-size:13.5px;color:#6B7280;margin-top:6px;font-weight:600;">re-enqueued → merged to main</div></div>
-    <div style="padding-left:20px;border-left:1px solid #E2E5EC;"><div class="display" style="font-size:40px;line-height:1;color:#F59E0B;">3</div><div style="font-size:13.5px;color:#6B7280;margin-top:6px;font-weight:600;">gated phases — you approve each</div></div>
-  </div>
-  <svg class="" data-appear="2" viewBox="0 0 640 720" style="position:absolute;right:64px;top:84px;width:540px;height:588px;">
+  <svg class="" data-appear="2" viewBox="0 0 640 720" style="position:absolute;right:30px;top:120px;width:680px;height:720px;">
     <path d="M 60 660 C 60 480, 300 540, 320 390 C 340 260, 180 240, 200 130 C 215 55, 330 45, 480 65" fill="none" stroke="#E2E5EC" stroke-width="46" stroke-linecap="round"/>
     <path d="M 60 660 C 60 480, 300 540, 320 390 C 340 260, 180 240, 200 130 C 215 55, 330 45, 480 65" fill="none" stroke="#4F46E5" stroke-width="6" stroke-linecap="round" class="draw" style="--len:1500"/>
     <g font-family="Manrope,sans-serif" font-weight="800">
       <circle cx="60" cy="660" r="26" fill="#fff" stroke="#111827" stroke-width="4"/><text x="60" y="667" text-anchor="middle" font-size="19" fill="#111827">1</text>
       <circle cx="250" cy="478" r="26" fill="#fff" stroke="#111827" stroke-width="4"/><text x="250" y="485" text-anchor="middle" font-size="19" fill="#111827">2</text>
       <circle cx="322" cy="350" r="26" fill="#fff" stroke="#111827" stroke-width="4"/><text x="322" y="357" text-anchor="middle" font-size="19" fill="#111827">3</text>
-      <circle cx="236" cy="222" r="32" fill="#F59E0B"/><text x="236" y="230" text-anchor="middle" font-size="21" fill="#111827">4</text>
+      <circle cx="236" cy="222" r="32" fill="#FFFFFF" stroke="#111827" stroke-width="6"/><text x="236" y="230" text-anchor="middle" font-size="21" fill="#111827">4</text>
       <circle cx="212" cy="108" r="26" fill="#fff" stroke="#111827" stroke-width="4"/><text x="212" y="115" text-anchor="middle" font-size="19" fill="#111827">5</text>
       <circle cx="480" cy="65" r="26" fill="#111827"/><text x="480" y="72" text-anchor="middle" font-size="19" fill="#fff">6</text>
     </g>
     <g font-family="Manrope,sans-serif" font-size="14" font-weight="700" fill="#6B7280">
       <text x="100" y="700">queue</text><text x="290" y="522">branch prep</text><text x="362" y="308">gates</text>
-      <text x="284" y="178" fill="#B45309">smoke · the slow one</text><text x="118" y="104">personas</text><text x="520" y="72" fill="#111827">train</text>
+      <text x="284" y="178" fill="#B45309">smoke · the largest stage</text><text x="118" y="104">personas</text><text x="520" y="72" fill="#111827">train</text>
     </g>
   </svg></div>`},
 
 /* 02 — 01 · Evidence */
-{label:"02 01 · Evidence", steps:4, html:`<div class="z"><span class="label">01 · Evidence</span>
-  <h2 style="font-size:54px;max-width:1250px;">758 filings. 322 pull requests. <em>10 re-enqueued, 4 merged.</em></h2>
-  <p class="label" data-appear="2" style="margin-top:14px;text-transform:none;letter-spacing:.02em;font-weight:500;">Counted from the warp#26100 logs, 17–18 Dec: tickets grouped by the pull request they cite; wall clock from the 10 re-sign review logs; verdict time from the review API receipts.</p>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);" class="" data-appear="2">
-    <div style="padding:28px 26px;border-right:1px solid var(--line);"><div class="display" style="font-size:74px;line-height:1;">758</div><div style="font-size:15px;color:var(--mut);margin-top:8px;font-weight:600;">tickets triaged to exhaustion</div></div>
+{label:"02 01 · Evidence", steps:3, html:`<div class="z"><span class="label">02 · Evidence</span>
+  <h2 style="font-size:54px;max-width:1250px;">672 stuck tickets. 322 pull requests. <em>10 re-enqueued, 4 merged.</em></h2>
+  <p class="label" data-appear="1" style="margin-top:14px;text-transform:none;letter-spacing:.02em;font-weight:500;">Counted from the warp#26100 logs, 17–18 Dec: tickets grouped by the pull request they cite; review wall clock across 29 passes; verdict time from 18 review API receipts.</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);" class="" data-appear="1">
+    <div style="padding:28px 26px;border-right:1px solid var(--line);"><div class="display" style="font-size:74px;line-height:1;">672</div><div style="font-size:15px;color:var(--mut);margin-top:8px;font-weight:600;">stuck tickets mapped to a cited pull request, of 758 found</div></div>
     <div style="padding:28px 26px;border-right:1px solid var(--line);"><div class="display" style="font-size:74px;line-height:1;">322</div><div style="font-size:15px;color:var(--mut);margin-top:8px;font-weight:600;">distinct pull requests cited</div></div>
-    <div style="padding:28px 26px;border-right:1px solid var(--line);"><div class="display" style="font-size:74px;line-height:1;">41</div><div style="font-size:15px;color:var(--mut);margin-top:8px;font-weight:600;">stale tickets cancelled, with audit</div></div>
+    <div style="padding:28px 26px;border-right:1px solid var(--line);"><div class="display" style="font-size:74px;line-height:1;">40</div><div style="font-size:15px;color:var(--mut);margin-top:8px;font-weight:600;">stale tickets cancelled, with audit</div></div>
     <div style="padding:28px 26px;"><div class="display" style="font-size:74px;line-height:1;color:var(--indigo);">10 → 4</div><div style="font-size:15px;color:var(--mut);margin-top:8px;font-weight:600;">re-enqueued → 4 of the 10 merged</div></div>
   </div>
   <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:56px;margin-top:40px;">
-    <div class="" data-appear="3">
-      <div class="label" style="margin-bottom:14px;">Nearly nine in ten filings were duplicates</div>
+    <div class="" data-appear="2">
+      <div class="label" style="margin-bottom:14px;">About half of the stuck filings repeated a pull request already cited</div>
       <div style="position:relative;height:58px;border-radius:14px;overflow:hidden;background:#E5E7EB;">
-        <div style="position:absolute;left:0;top:0;bottom:0;width:42.5%;background:var(--indigo);"></div>
+        <div style="position:absolute;left:0;top:0;bottom:0;width:47.9%;background:var(--indigo);"></div>
         <span style="position:absolute;left:20px;top:18px;color:#fff;font-weight:800;font-size:16px;">322 distinct pull requests</span>
-        <span style="position:absolute;right:20px;top:18px;color:#374151;font-weight:800;font-size:16px;">676 duplicate filings</span>
+        <span style="position:absolute;right:20px;top:18px;color:#374151;font-weight:800;font-size:16px;">350 repeat filings</span>
       </div>
-      <p style="font-size:16px;line-height:1.55;color:var(--ink2);margin-top:18px;">The duplicate fix is built (warp#26128) and waits on review. It is the largest number on this page.</p>
+      <p style="font-size:16px;line-height:1.55;color:var(--ink2);margin-top:18px;">Of 672 stuck tickets, 322 cited a pull request not yet on the list and 350 repeated one already cited — one pull request carried 45 tickets. The duplicate fix is PR #4419 under the campaign.</p>
     </div>
-    <div class="card" data-appear="4" style="padding:26px 30px;">
-      <div class="label" style="color:#B45309;">Per re-sign — wall clock (n = 10)</div>
-      <div class="display" style="font-size:58px;line-height:1;margin-top:8px;">10–11 <span style="font-size:28px;color:var(--mut);">min</span></div>
+    <div class="card" data-appear="3" style="padding:26px 30px;">
+      <div class="label" style="color:#B45309;">Review wall clock — 29 passes</div>
+      <div class="display" style="font-size:58px;line-height:1;margin-top:8px;">median 9 <span style="font-size:28px;color:var(--mut);">min</span></div><div style="font-size:14px;color:var(--mut);margin-top:4px;font-weight:600;">range 4–31 min</div>
       <div style="height:14px;border-radius:7px;background:#E5E7EB;margin-top:16px;position:relative;overflow:hidden;"><div style="position:absolute;left:0;top:0;bottom:0;width:9%;background:var(--good);"></div></div>
-      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#92400E;margin-top:8px;font-weight:700;"><span>smoke 98–190 s per pass · gates</span><span style="color:var(--good);">each verdict call ≈ 3 s</span></div>
-      <div class="label" style="margin-top:12px;font-size:11px;">Bar is illustrative — proportion not measured</div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#92400E;margin-top:8px;font-weight:700;"><span>smoke 112–393 s per pass · gates</span><span style="color:var(--good);">each verdict 12–90 s</span></div>
+      <div class="label" style="margin-top:12px;font-size:11px;">Bar is illustrative — proportion not measured</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:12px;">The four merged pull requests reached main 1.2 to 6.6 hours after enqueue; six of the ten were still open 35 hours later.</p>
     </div>
   </div></div>`},
 
 /* 03 — 02 · Current state */
-{label:"03 02 · Current state", steps:4, html:`<div class="z"><span class="label">02 · Current state</span>
-  <h2 style="font-size:50px;">Six stations, <em>one slow one,</em> and two test layers in two places</h2>
+{label:"03 02 · Current state", steps:3, html:`<div class="z"><span class="label">03 · Current state</span>
+  <h2 style="font-size:50px;">Six stages, <em>the one that dominates the clock,</em> and two test layers in two places</h2>
   <svg viewBox="0 0 1420 330" style="width:100%;height:330px;margin-top:26px;">
     <path d="M 40 165 H 1380" stroke="#E2E5EC" stroke-width="12" stroke-linecap="round"/>
     <path d="M 40 165 H 1380" stroke="#4F46E5" stroke-width="12" stroke-linecap="round" class="draw" style="--len:1340"/>
@@ -124,28 +121,28 @@ const slides=[
       <g class="" data-appear="1"><circle cx="120" cy="165" r="36" fill="#fff" stroke="#111827" stroke-width="3.5"/><text x="120" y="173" font-size="22" fill="#111827">1</text><text x="120" y="100" font-size="17">Queue</text><text x="120" y="82" font-size="13" fill="#6B7280" font-weight="600">claim · rubric gate</text></g>
       <g class="" data-appear="1"><circle cx="360" cy="165" r="36" fill="#fff" stroke="#111827" stroke-width="3.5"/><text x="360" y="173" font-size="22" fill="#111827">2</text><text x="360" y="246" font-size="17">Branch prep</text><text x="360" y="268" font-size="13" fill="#6B7280" font-weight="600">update · identity file</text></g>
       <g class="" data-appear="1"><circle cx="600" cy="165" r="36" fill="#fff" stroke="#111827" stroke-width="3.5"/><text x="600" y="173" font-size="22" fill="#111827">3</text><text x="600" y="100" font-size="17">Gates</text><text x="600" y="82" font-size="13" fill="#6B7280" font-weight="600">build · tests · coverage</text></g>
-      <g class="" data-appear="1"><circle cx="840" cy="165" r="50" fill="#F59E0B"/><text x="840" y="174" font-size="24" fill="#111827">4</text><text x="840" y="250" font-size="18" fill="#B45309">Smoke suite</text><text x="840" y="272" font-size="14" fill="#B45309" font-weight="700">98–190 s per pass — the slow one</text></g>
-      <g class="" data-appear="1"><circle cx="1080" cy="165" r="36" fill="#fff" stroke="#111827" stroke-width="3.5"/><text x="1080" y="173" font-size="22" fill="#111827">5</text><text x="1080" y="100" font-size="17">Persona panel</text><text x="1080" y="82" font-size="13" fill="#6B7280" font-weight="600">each verdict call ≈ 3 s</text></g>
+      <g class="" data-appear="1"><circle cx="840" cy="165" r="50" fill="#FFFFFF" stroke="#111827" stroke-width="6"/><text x="840" y="174" font-size="24" fill="#111827">4</text><text x="840" y="250" font-size="18" fill="#111827">Smoke suite</text><text x="840" y="272" font-size="14" fill="#111827" font-weight="700">112–393 s per pass — the largest stage</text></g>
+      <g class="" data-appear="1"><circle cx="1080" cy="165" r="36" fill="#fff" stroke="#111827" stroke-width="3.5"/><text x="1080" y="173" font-size="22" fill="#111827">5</text><text x="1080" y="100" font-size="17">Persona panel</text><text x="1080" y="82" font-size="13" fill="#6B7280" font-weight="600">each verdict 12–90 s</text></g>
       <g class="" data-appear="1"><circle cx="1300" cy="165" r="36" fill="#111827"/><text x="1300" y="173" font-size="22" fill="#fff">6</text><text x="1300" y="246" font-size="17">Merge train</text><text x="1300" y="268" font-size="13" fill="#6B7280" font-weight="600">enqueue · merge</text></g>
     </g>
   </svg>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:4px;">
-    <div class="card" data-appear="3" style="padding:22px 26px;">
+    <div class="card" data-appear="2" style="padding:22px 26px;">
       <div class="label" style="color:var(--indigo);">Two test layers, two places</div>
-      <p style="font-size:15.5px;line-height:1.55;color:var(--ink2);margin-top:10px;"><b>Review-time smoke</b> runs inside each review pass and gates the re-sign. <b>CI-required checks</b> — bash-tests as 24 shards, on the self-hosted runners — gate the pull request.</p>
+      <p style="font-size:15.5px;line-height:1.55;color:var(--ink2);margin-top:10px;"><b>Review-time smoke</b> runs inside each review pass and gates the re-sign. <b>CI-required checks</b> — shell tests in 3–12 parallel shards on our own build machines — gate the pull request and overlap the review.</p>
     </div>
-    <div class="card" data-appear="4" style="padding:22px 26px;">
-      <div class="label" style="color:var(--warn);">Six named stuck states — none documented end to end</div>
+    <div class="card" data-appear="3" style="padding:22px 26px;">
+      <div class="label" style="color:var(--warn);">Eight stuck states the campaign hit — none documented end to end</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-        <span class="chip" style="background:#F5F6F8;">DIRTY · conflicts</span><span class="chip" style="background:#F5F6F8;">BEHIND</span><span class="chip" style="background:#F5F6F8;">BLOCKED</span><span class="chip" style="background:#F5F6F8;">evidence-unverified</span><span class="chip" style="background:#F5F6F8;">rubric-gated</span><span class="chip" style="background:#F5F6F8;">leaseless claim</span>
+        <span class="chip" style="background:#F5F6F8;">DIRTY · conflicts</span><span class="chip" style="background:#F5F6F8;">BEHIND</span><span class="chip" style="background:#F5F6F8;">BLOCKED</span><span class="chip" style="background:#F5F6F8;">evidence-unverified</span><span class="chip" style="background:#F5F6F8;">rubric-gated</span><span class="chip" style="background:#F5F6F8;">leaseless claim</span><span class="chip" style="background:#F5F6F8;">reviewer unavailable</span><span class="chip" style="background:#F5F6F8;">review findings</span>
       </div>
     </div>
-  </div></div>`},
+  </div><p class="label" style="margin-top:14px;text-transform:none;letter-spacing:.01em;font-weight:500;">gate = your approval · stage = one step of the pipeline · persona panel = the AI reviewer pass · epic = a Warp ticket grouping its children · re-queue = sent back through review for a fresh sign-off · shard = one of the parallel shell-test jobs</p></div>`},
 
 /* 04 — 03 · The plan */
-{label:"04 03 · The plan", steps:3, html:`<div class="z"><span class="label">03 · The plan</span>
+{label:"04 03 · The plan", steps:3, html:`<div class="z"><span class="label">04 · The plan</span>
   <h2 style="font-size:52px;">Each phase ends at a gate <em>you hold</em></h2>
-  <p class="label" data-appear="2" style="margin-top:14px;text-transform:none;letter-spacing:.02em;font-weight:500;">Two designs, four mechanisms, in this order: the core loop → queue-native workers → stacked epic branches → shadow testing and the transition.</p>
+  <p class="label" data-appear="2" style="margin-top:14px;text-transform:none;letter-spacing:.02em;font-weight:500;">Two designs, four mechanisms, in this order: the core loop → queue-native workers → stacked epic branches → shadow testing and the transition. Sheets 05–09 record design-session positions to be tested in Phase 3 — not Phase-3 outputs.</p>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px;align-items:stretch;">
     <div class="card" data-appear="1" style="padding:32px 30px;">
       <div class="display" style="font-size:60px;color:var(--indigo);line-height:1;">1</div>
@@ -166,35 +163,35 @@ const slides=[
       <div class="display" style="font-size:26px;margin:10px 0 8px;">Designs</div>
       <p style="font-size:15px;line-height:1.55;color:#D1D5DB;">Two designs with advantages, problems addressed and sequence — document first, decide later.</p>
       <div style="margin-top:14px;font-size:14px;color:#9CA3AF;line-height:1.65;font-weight:600;">· queue-native workers on the existing fleet<br>· stacked epic branches, tickets closing on epic merge<br>· shadow testing and the per-stage transition</div>
-      <div style="margin-top:18px;background:#F59E0B;color:#111827;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:800;">Final gate — the owner decides</div>
+      <div style="margin-top:18px;background:#F59E0B;color:#111827;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:800;">Gate 3 — the owner decides</div>
     </div>
   </div></div>`},
 
 /* 05 — 04 · Design — the core loop */
-{label:"05 04 · Design — the core loop", steps:3, html:`<div class="z"><span class="label">04 · Design — the core loop</span>
+{label:"05 04 · Design — the core loop", steps:2, html:`<div class="z"><span class="label">05 · Design — the core loop</span>
   <h2 style="font-size:50px;">One reference in, <em>one status out,</em> then the train</h2>
-  <div style="display:flex;align-items:stretch;margin-top:44px;" class="" data-appear="2">
+  <div style="display:flex;align-items:stretch;margin-top:44px;" class="" data-appear="1">
     <div style="flex:1;background:#fff;border-radius:20px 0 0 20px;padding:28px 26px;border:1px solid var(--line);border-right:none;"><div class="label" style="color:var(--indigo);">Step 1</div><div class="display" style="font-size:27px;margin-top:6px;">Register</div><div class="mono" style="font-size:12.5px;color:var(--mut);margin-top:8px;">mt submit &lt;reference&gt;</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:12px;">A Warp ticket or a pull request. The reference is the only handoff.</p></div>
     <div style="width:46px;display:flex;align-items:center;justify-content:center;"><div style="width:24px;height:3px;background:var(--indigo);"></div></div>
-    <div style="flex:1;background:#fff;padding:28px 26px;border:1px solid var(--line);border-left:none;border-right:none;"><div class="label" style="color:var(--indigo);">Step 2</div><div class="display" style="font-size:27px;margin-top:6px;">Resolve</div><div class="mono" style="font-size:12.5px;color:var(--mut);margin-top:8px;">Warp · GitHub adapters</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:12px;">Facts come from their owners; nothing is copied.</p></div>
+    <div style="flex:1;background:#fff;padding:28px 26px;border:1px solid var(--line);border-left:none;border-right:none;"><div class="label" style="color:var(--indigo);">Step 2</div><div class="display" style="font-size:27px;margin-top:6px;">Resolve</div><div class="mono" style="font-size:12.5px;color:var(--mut);margin-top:8px;">Warp · GitHub adapters</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:12px;">Resolved to repository, pull request and head SHA — a verdict is bound to that SHA.</p></div>
     <div style="width:46px;display:flex;align-items:center;justify-content:center;"><div style="width:24px;height:3px;background:var(--indigo);"></div></div>
-    <div style="flex:1;background:var(--amber-soft);padding:28px 26px;border:1px solid #FDE68A;border-left:none;border-right:none;"><div class="label" style="color:#B45309;">Step 3</div><div class="display" style="font-size:27px;margin-top:6px;">Status, either way</div><div class="mono" style="font-size:12.5px;color:#B45309;margin-top:8px;">pass · fail</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:12px;">A Warp record and a GitHub check-run; a failure feeds the triage worker.</p></div>
+    <div style="flex:1;background:var(--amber-soft);padding:28px 26px;border:1px solid #FDE68A;border-left:none;border-right:none;"><div class="label" style="color:#B45309;">Step 3</div><div class="display" style="font-size:27px;margin-top:6px;">Status, either way</div><div class="mono" style="font-size:12.5px;color:#B45309;margin-top:8px;">pass · fail</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:12px;">Checks, smoke and review run here. The Warp record is written first; the GitHub check-run is a retryable projection. A failure feeds the triage worker.</p></div>
     <div style="width:46px;display:flex;align-items:center;justify-content:center;"><div style="width:24px;height:3px;background:var(--indigo);"></div></div>
-    <div style="flex:1;background:#111827;color:#F5F6F8;border-radius:0 20px 20px 0;padding:28px 26px;"><div class="label" style="color:#F59E0B;">Step 4</div><div class="display" style="font-size:27px;margin-top:6px;">Deploy-ready</div><div class="mono" style="font-size:12.5px;color:#9CA3AF;margin-top:8px;">merge-train enqueue</div><p style="font-size:14.5px;line-height:1.5;color:#D1D5DB;margin-top:12px;">Merge, tag and deploy stay with the existing train contract.</p></div>
+    <div style="flex:1;background:#111827;color:#F5F6F8;border-radius:0 20px 20px 0;padding:28px 26px;"><div class="label" style="color:#F59E0B;">Step 4</div><div class="display" style="font-size:27px;margin-top:6px;">Train-ready</div><div class="mono" style="font-size:12.5px;color:#9CA3AF;margin-top:8px;">merge-train enqueue</div><p style="font-size:14.5px;line-height:1.5;color:#D1D5DB;margin-top:12px;">Re-resolves at enqueue; a moved head voids the verdict. Merge, tag and deploy stay with the train.</p></div>
   </div>
-  <svg viewBox="0 0 1420 90" style="width:100%;height:90px;margin-top:0;" class="" data-appear="3">
+  <svg viewBox="0 0 1420 90" style="width:100%;height:90px;margin-top:0;" class="" data-appear="2">
     <path d="M 900 6 C 900 84, 380 84, 280 12" fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="7 7"/>
     <path d="M 274 22 L 280 10 L 290 18" fill="none" stroke="#DC2626" stroke-width="3"/>
     <text x="590" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626" font-family="Manrope,sans-serif">fail → triage worker · or rollback to the previous stage</text>
   </svg>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px;">
-    <div class="" data-appear="3" style="border-left:3px solid var(--indigo);padding-left:16px;"><b style="font-size:15.5px;">The queue is the callback.</b> <span style="font-size:15px;color:var(--ink2);">Status transitions on Warp items are the notifications — no webhooks.</span></div>
-    <div class="" data-appear="3" style="border-left:3px solid var(--indigo);padding-left:16px;"><b style="font-size:15.5px;">One owner per fact.</b> <span style="font-size:15px;color:var(--ink2);">GitHub owns pull-request facts, Warp owns lifecycle, the system owns verdicts.</span></div>
-    <div class="" data-appear="3" style="border-left:3px solid var(--indigo);padding-left:16px;"><b style="font-size:15.5px;">Same tests, fail-closed.</b> <span style="font-size:15px;color:var(--ink2);">Identical tests unless one is proven broken; ambiguity is never a pass.</span></div>
+    <div class="" data-appear="2" style="border-left:3px solid var(--indigo);padding-left:16px;"><b style="font-size:15.5px;">The queue is the callback.</b> <span style="font-size:15px;color:var(--ink2);">Status transitions on Warp items are the notifications — no new webhooks; GitHub-to-Warp ingestion already exists.</span></div>
+    <div class="" data-appear="2" style="border-left:3px solid var(--indigo);padding-left:16px;"><b style="font-size:15.5px;">One owner per fact.</b> <span style="font-size:15px;color:var(--ink2);">GitHub owns pull-request facts, Warp owns lifecycle, the train owns queue position, the system owns only its verdicts.</span></div>
+    <div class="" data-appear="2" style="border-left:3px solid var(--indigo);padding-left:16px;"><b style="font-size:15.5px;">Same tests, fail-closed.</b> <span style="font-size:15px;color:var(--ink2);">Identical tests unless one is proven broken; the quorum and veto rules (warp#14846) stay authoritative.</span></div>
   </div></div>`},
 
 /* 06 — 05 · Design — queue-native workers */
-{label:"06 05 · Design — queue-native workers", steps:3, html:`<div class="z"><span class="label">05 · Design — queue-native workers</span>
+{label:"06 05 · Design — queue-native workers", steps:3, html:`<div class="z"><span class="label">06 · Design — queue-native workers</span>
   <h2 style="font-size:48px;max-width:1200px;">Today Actions sits in the middle. After, <em>the queue is the system.</em></h2>
   <div style="margin-top:32px;display:flex;flex-direction:column;gap:18px;">
     <div class="card" data-appear="1" style="display:grid;grid-template-columns:190px 1fr 340px;gap:26px;align-items:center;padding:22px 28px;">
@@ -213,24 +210,24 @@ const slides=[
         <span style="background:#4F46E5;border-radius:12px;padding:12px 16px;">queue-native worker · one record per reference</span><span style="color:#9CA3AF;">→</span>
         <span style="background:#1F2937;border-radius:12px;padding:12px 16px;">runner fleet — yours</span>
       </div>
-      <div style="font-size:14.5px;line-height:1.5;color:#D1D5DB;">No registration path. One sequence of stages. One audit trail.</div>
+      <div style="font-size:14.5px;line-height:1.5;color:#D1D5DB;">Intended: no Actions registration path; stages keep today's concurrency; one audit trail.</div>
     </div>
   </div>
-  <div class="" data-appear="3" style="margin-top:24px;background:var(--amber-soft);border-radius:14px;padding:18px 24px;font-size:15.5px;line-height:1.5;color:#92400E;font-weight:600;"><b>Decision recorded:</b> document what each workflow actually does first; the replacement design lands in Phase 3 on the runner fleet you already run. Nothing is built before the current-state map is approved.</div></div>`},
+  <div class="" data-appear="3" style="margin-top:24px;background:var(--amber-soft);border-radius:14px;padding:18px 24px;font-size:15.5px;line-height:1.5;color:#92400E;font-weight:600;"><b>Decision recorded:</b> document what each workflow actually does first; the replacement design lands in Phase 3 on the runner fleet you already run. Nothing is built before the current-state map is approved. The machines are reused; the dispatcher is designed in Phase 3.</div></div>`},
 
 /* 07 — 06 · Design — stacked epic branches */
-{label:"07 06 · Design — stacked epic branches", steps:4, html:`<div class="z"><div style="display:grid;grid-template-columns:1fr 420px;gap:52px;height:100%;">
+{label:"07 06 · Design — stacked epic branches", steps:3, html:`<div class="z"><div style="display:grid;grid-template-columns:1fr 420px;gap:52px;height:100%;">
     <div>
-      <span class="label">06 · Design — stacked epic branches</span>
+      <span class="label">07 · Design — stacked epic branches</span>
       <h2 style="font-size:44px;">Tickets branch from the epic branch and <em>close when they land on it</em></h2>
       <svg viewBox="0 0 860 430" style="width:100%;height:430px;margin-top:24px;">
         <path d="M 20 380 H 840" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-        <text x="840" y="412" text-anchor="end" font-size="13" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">main</text>
+        <text x="840" y="398" text-anchor="end" font-size="13" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">main</text>
         <path d="M 120 380 C 170 380, 180 290, 240 290 H 640" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round" class="draw" style="--len:700"/>
         <path d="M 640 290 C 700 290, 710 380, 740 380" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/>
         <circle cx="740" cy="380" r="11" fill="#4F46E5"/>
-        <text x="758" y="366" font-size="12.5" font-weight="800" fill="#4F46E5" font-family="Manrope,sans-serif">one merge closes the epic</text>
-        <text x="240" y="272" font-size="12.5" font-weight="800" fill="#4F46E5" font-family="Manrope,sans-serif">epic branch — tests and review run once</text>
+        <text x="840" y="414" text-anchor="end" font-size="12.5" font-weight="800" fill="#4F46E5" font-family="Manrope,sans-serif">one merge closes the epic</text>
+        <text x="20" y="318" font-size="12.5" font-weight="800" fill="#4F46E5" font-family="Manrope,sans-serif">epic branch — one main-merge run per epic</text>
         <g fill="none" stroke="#9CA3AF" stroke-width="3.5" stroke-linecap="round">
           <path d="M 260 290 C 290 290, 300 200, 350 200 H 430 C 480 200, 490 290, 520 290" class="draw" style="--len:380"/>
           <path d="M 340 290 C 370 290, 380 120, 430 120 H 510 C 560 120, 570 290, 600 290" class="draw" style="--len:480"/>
@@ -246,14 +243,14 @@ const slides=[
       </svg>
     </div>
     <div style="display:flex;flex-direction:column;justify-content:center;gap:16px;">
-      <div class="card" data-appear="2" style="background:var(--indigo-soft);box-shadow:none;padding:20px 22px;"><div style="font-weight:800;color:var(--indigo);font-size:15.5px;">Closes on epic-branch merge</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:6px;">The ticket closes the moment its branch lands on the epic branch — your chosen close-out.</p></div>
-      <div class="card" data-appear="3" style="background:var(--indigo-soft);box-shadow:none;padding:20px 22px;"><div style="font-weight:800;color:var(--indigo);font-size:15.5px;">Tests and review run once</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:6px;">The epic branch runs them one time at the top, not once per ticket.</p></div>
-      <div class="card" data-appear="4" style="background:var(--amber-soft);box-shadow:none;padding:20px 22px;"><div style="font-weight:800;color:#B45309;font-size:15.5px;">Open in Phase 3</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:6px;">Close-out contract, queue ordering, conflict handling and the revert story.</p></div>
+      <div class="card" data-appear="1" style="background:var(--indigo-soft);box-shadow:none;padding:20px 22px;"><div style="font-weight:800;color:var(--indigo);font-size:15.5px;">Closes on epic-branch merge</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:6px;">The ticket closes the moment its branch lands on the epic branch — your chosen close-out — recorded as <b>landed</b>, distinct from shipped.</p></div>
+      <div class="card" data-appear="2" style="background:var(--indigo-soft);box-shadow:none;padding:20px 22px;"><div style="font-weight:800;color:var(--indigo);font-size:15.5px;">The main-merge run happens once</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:6px;">Per epic, not per ticket. Ticket review still runs per ticket, plus an integration check after each landing.</p></div>
+      <div class="card" data-appear="3" style="background:var(--amber-soft);box-shadow:none;padding:20px 22px;"><div style="font-weight:800;color:#B45309;font-size:15.5px;">Open in Phase 3</div><p style="font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:6px;">Close-out contract with a landed state, queue ordering, conflict handling and the revert story. The loop runs at two altitudes: ticket → merge into the epic; epic → train enqueue.</p></div>
     </div>
   </div></div>`},
 
 /* 08 — 07 · Design — shadow testing */
-{label:"08 07 · Design — shadow testing", steps:4, html:`<div class="z"><span class="label">07 · Design — shadow testing</span>
+{label:"08 07 · Design — shadow testing", steps:2, html:`<div class="z"><span class="label">08 · Design — shadow testing</span>
   <h2 style="font-size:48px;">Same reference, two systems, <em>one diff</em></h2>
   <svg viewBox="0 0 1420 290" style="width:100%;height:290px;margin-top:18px;">
     <defs>
@@ -269,30 +266,30 @@ const slides=[
     <text x="95" y="162" text-anchor="middle" fill="#A5B4FC" font-size="12" font-family="'JetBrains Mono',monospace">mt submit &lt;ref&gt;</text>
     <rect x="340" y="30" width="430" height="76" rx="16" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
     <text x="555" y="62" text-anchor="middle" font-size="15" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">CURRENT — GitHub Actions</text>
-    <text x="555" y="84" text-anchor="middle" font-size="12.5" fill="#6B7280" font-family="Manrope,sans-serif">registers checks · 24 shards · review</text>
+    <text x="555" y="84" text-anchor="middle" font-size="12.5" fill="#6B7280" font-family="Manrope,sans-serif">registers checks · shards · review</text>
     <rect x="340" y="184" width="430" height="76" rx="16" fill="#111827"/>
     <text x="555" y="216" text-anchor="middle" font-size="15" font-weight="800" fill="#F5F6F8" font-family="Manrope,sans-serif">NEW — queue-native worker</text>
-    <text x="555" y="238" text-anchor="middle" font-size="12.5" fill="#F59E0B" font-family="Manrope,sans-serif">shadow · same loops · no authority writes</text>
+    <text x="555" y="238" text-anchor="middle" font-size="12.5" fill="#F59E0B" font-family="Manrope,sans-serif">shadow · verdicts to a namespaced, non-required home</text>
     <circle r="8" fill="#111827" class="pktA" style="offset-path:path('M 190 145 C 260 145, 260 68, 330 68 H 760 C 850 68, 860 145, 900 145');offset-rotate:0deg;"/>
     <circle r="8" fill="#4F46E5" class="pktB" style="offset-path:path('M 190 145 C 260 145, 260 222, 330 222 H 760 C 850 222, 860 145, 900 145');offset-rotate:0deg;"/>
     <circle cx="962" cy="145" r="56" fill="#F59E0B"/>
     <text x="962" y="141" text-anchor="middle" font-size="19" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">DIFF</text>
-    <text x="962" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">parity 4/4</text>
+    <text x="962" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">parity</text>
     <path d="M 1020 145 H 1120" stroke="#111827" stroke-width="3" stroke-dasharray="6 6"/>
     <rect x="1128" y="100" width="292" height="90" rx="16" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
     <rect x="1150" y="128" width="26" height="22" rx="5" fill="#111827"/><path d="M 1155 128 v-6 a8 8 0 0 1 16 0 v6" fill="none" stroke="#111827" stroke-width="3.5"/>
     <text x="1196" y="136" font-size="14.5" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">AUTHORITY</text>
-    <text x="1196" y="158" font-size="12" fill="#6B7280" font-family="Manrope,sans-serif">unlocks only at 4 / 4 parity</text>
+    <text x="1196" y="158" font-size="12" fill="#6B7280" font-family="Manrope,sans-serif">unlocks only after parity across a cohort</text>
   </svg>
-  <div class="card" data-appear="3" style="margin-top:14px;padding:20px 28px;">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;"><div class="label" style="color:#B45309;">Parity means four things — one row per reference, per check</div><div class="label" style="font-size:11px;">record shape · not a measured result</div></div>
+  <div class="card" data-appear="1" style="margin-top:14px;padding:20px 28px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;"><div class="label" style="color:#B45309;">Parity means four things — one row per reference, per check</div><div class="label" style="font-size:11px;">record shape · shadow writes never reach the real triage worker; real writes are provable only at canary</div></div>
     <div style="display:grid;grid-template-columns:1fr 230px 230px 110px;gap:0;margin-top:12px;font-size:14px;font-weight:700;color:#6B7280;border-bottom:1px solid var(--line);padding-bottom:6px;"><span>contract check</span><span>current</span><span>new</span><span style="text-align:right;">compared</span></div>
     <div class="row1" style="display:grid;grid-template-columns:1fr 230px 230px 110px;gap:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center;"><span style="font-weight:800;color:var(--ink);">check-run outcomes</span><span class="mono" style="font-size:12px;color:var(--mut);">set + conclusion</span><span class="mono" style="font-size:12px;color:var(--mut);">set + conclusion</span><span style="text-align:right;color:var(--good);font-weight:800;">●</span></div>
     <div class="row2" style="display:grid;grid-template-columns:1fr 230px 230px 110px;gap:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center;"><span style="font-weight:800;color:var(--ink);">pass / fail semantics</span><span class="mono" style="font-size:12px;color:var(--mut);">verdict</span><span class="mono" style="font-size:12px;color:var(--mut);">verdict</span><span style="text-align:right;color:var(--good);font-weight:800;">●</span></div>
-    <div class="row3" style="display:grid;grid-template-columns:1fr 230px 230px 110px;gap:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center;"><span style="font-weight:800;color:var(--ink);">pull-request state effects</span><span class="mono" style="font-size:12px;color:var(--mut);">writes</span><span class="mono" style="font-size:12px;color:var(--mut);">writes</span><span style="text-align:right;color:var(--good);font-weight:800;">●</span></div>
+    <div class="row3" style="display:grid;grid-template-columns:1fr 230px 230px 110px;gap:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:center;"><span style="font-weight:800;color:var(--ink);">pull-request state effects</span><span class="mono" style="font-size:12px;color:var(--mut);">would write</span><span class="mono" style="font-size:12px;color:var(--mut);">wrote</span><span style="text-align:right;color:var(--good);font-weight:800;">●</span></div>
     <div class="row4" style="display:grid;grid-template-columns:1fr 230px 230px 110px;gap:0;padding:9px 0;font-size:14.5px;align-items:center;"><span style="font-weight:800;color:var(--ink);">exit statuses</span><span class="mono" style="font-size:12px;color:var(--mut);">code</span><span class="mono" style="font-size:12px;color:var(--mut);">code</span><span style="text-align:right;color:var(--good);font-weight:800;">●</span></div>
   </div>
-  <div style="display:flex;align-items:center;gap:0;margin-top:20px;" class="" data-appear="4">
+  <div style="display:flex;align-items:center;gap:0;margin-top:20px;" class="" data-appear="2">
     <div style="flex:1;text-align:center;"><div style="height:8px;border-radius:4px;background:#E2E5EC;"></div><div class="label" style="margin-top:10px;">1 · offline replay</div></div>
     <div style="width:24px;"></div>
     <div style="flex:1;text-align:center;"><div style="height:8px;border-radius:4px;background:#E2E5EC;"></div><div class="label" style="margin-top:10px;">2 · live fixtures</div></div>
@@ -305,30 +302,47 @@ const slides=[
   </div></div>`},
 
 /* 09 — 08 · Transition and parity */
-{label:"09 08 · Transition and parity", steps:4, html:`<div class="z"><span class="label">08 · Transition and parity</span>
-  <h2 style="font-size:46px;">A port at the centre — <em>strangle per stage,</em> roll back at every point</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:22px;align-items:center;">
-    <svg viewBox="0 0 640 330" style="width:100%;height:330px;">
-      <path d="M 150 60 C 300 60, 330 165, 420 165" fill="none" stroke="#111827" stroke-width="4" class="draw" style="--len:360"/>
-      <path d="M 150 270 C 300 270, 330 165, 420 165" fill="none" stroke="#4F46E5" stroke-width="4" class="draw" style="--len:360"/>
-      <rect x="0" y="34" width="210" height="52" rx="14" fill="#fff" stroke="#111827" stroke-width="2.5"/><text x="105" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#111827" font-family="Manrope,sans-serif">current system</text>
-      <rect x="0" y="244" width="210" height="52" rx="14" fill="#EEF0FF" stroke="#4F46E5" stroke-width="2.5"/><text x="105" y="276" text-anchor="middle" font-size="14" font-weight="800" fill="#4F46E5" font-family="Manrope,sans-serif">new system</text>
-      <rect x="420" y="118" width="220" height="94" rx="18" fill="#111827"/><text x="530" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Manrope,sans-serif">PORT</text><text x="530" y="180" text-anchor="middle" font-size="12.5" fill="#D1D5DB" font-family="Manrope,sans-serif">the external contract</text><text x="530" y="198" text-anchor="middle" font-size="12.5" fill="#9CA3AF" font-family="Manrope,sans-serif">per stage — reversible</text>
+{label:"09 08 · Transition and parity", steps:3, html:`<div class="z"><span class="label">09 · Transition and parity</span>
+  <h2 style="font-size:46px;">A core with ports — <em>strangle per stage,</em> roll back at every point</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:0;align-items:center;height:680px;">
+    <svg viewBox="0 0 660 340">
+      <defs><marker id="hx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#111827"/></marker></defs>
+      <g font-family="Manrope,sans-serif" font-weight="800">
+        <text x="0" y="14" font-size="11.5" fill="#6B7280" letter-spacing="1.5">ADAPTERS (OUTSIDE)</text>
+        <rect x="0" y="28" width="180" height="52" rx="12" fill="#fff" stroke="#111827" stroke-width="2"/><text x="90" y="60" text-anchor="middle" font-size="13" fill="#111827">GitHub Actions</text>
+        <rect x="0" y="96" width="180" height="52" rx="12" fill="#EEF0FF" stroke="#4F46E5" stroke-width="2"/><text x="90" y="128" text-anchor="middle" font-size="13" fill="#4F46E5">native worker</text>
+        <rect x="0" y="164" width="180" height="112" rx="12" fill="#F5F6F8" stroke="#E2E5EC" stroke-width="2"/><text x="90" y="194" text-anchor="middle" font-size="12.5" fill="#374151">Warp</text><text x="90" y="216" text-anchor="middle" font-size="12.5" fill="#374151">GitHub</text><text x="90" y="238" text-anchor="middle" font-size="12.5" fill="#374151">runner fleet</text><text x="90" y="262" text-anchor="middle" font-size="10.5" fill="#9CA3AF">queue · source · test runner</text>
+        <path d="M 186 54 H 224" stroke="#111827" stroke-width="2.5" marker-end="url(#hx)"/>
+        <path d="M 186 122 H 224" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#hx)"/>
+        <path d="M 186 220 H 224" stroke="#9CA3AF" stroke-width="2.5" marker-end="url(#hx)"/>
+        <rect x="230" y="20" width="240" height="290" rx="20" fill="#FFFFFF" stroke="#111827" stroke-width="2.5"/>
+        <text x="350" y="52" text-anchor="middle" font-size="12" fill="#111827" letter-spacing="1.5">CORE — INSIDE THE BOUNDARY</text>
+        <text x="350" y="76" text-anchor="middle" font-size="11.5" fill="#6B7280" font-weight="600">state machine + stage logic</text>
+        <rect x="250" y="94" width="200" height="40" rx="10" fill="#EEF0FF"/><text x="350" y="118" text-anchor="middle" font-size="10.5" fill="#4F46E5">ports: Queue · Source · Runner · Notify</text>
+        <rect x="250" y="146" width="200" height="66" rx="10" fill="#FFF6E0"/><text x="350" y="170" text-anchor="middle" font-size="11.5" fill="#B45309">per stage: Actions ⇄ native</text><text x="350" y="192" text-anchor="middle" font-size="11" fill="#B45309" font-weight="600">cutover flag — old stays reachable</text>
+        <text x="350" y="240" text-anchor="middle" font-size="9.5" fill="#9CA3AF" font-weight="600">the system owns only its verdicts</text>
+        <rect x="250" y="256" width="200" height="36" rx="10" fill="#111827"/><text x="350" y="279" text-anchor="middle" font-size="9.5" fill="#F5F6F8">one snapshot: the verdict's head</text>
+        <path d="M 474 150 H 512" stroke="#111827" stroke-width="2.5" marker-end="url(#hx)"/>
+        <text x="350" y="336" text-anchor="middle" font-size="9.5" fill="#6B7280" font-weight="600">verdict record + enqueue payload cross the line</text>
+        <line x1="482" y1="30" x2="482" y2="300" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="486" y="326" font-size="10" fill="#DC2626" font-weight="800">system ends here</text>
+        <rect x="520" y="118" width="140" height="64" rx="12" fill="#111827"/><text x="590" y="146" text-anchor="middle" font-size="13" fill="#F5F6F8">Merge train</text><text x="590" y="166" text-anchor="middle" font-size="10.5" fill="#9CA3AF" font-weight="600">positions · merge · deploy</text>
+      </g>
     </svg>
     <div style="display:flex;flex-direction:column;gap:15px;">
-      <div class="" data-appear="2" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--indigo);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Parity at the externals is the proof bar</b> — the same check-run outcomes, pass and fail semantics, pull-request state effects and exit statuses.</p></div>
-      <div class="" data-appear="3" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--warn);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Rollback at every point</b> — any issue sends the pipeline back a stage; a parity mismatch sends the project back a phase.</p></div>
-      <div class="" data-appear="4" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--good);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Same tests unless proven broken</b> — divergence only as a documented, separately reviewed fix.</p></div>
-      <div class="" data-appear="4" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--amber);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Staff sign-off is required</b> — Marcus, Priya, Lin and Dana will review the design before any cutover.</p></div>
+      <div class="" data-appear="1" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--indigo);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Parity in what GitHub and Warp can see is the test</b> — the same check-run outcomes, pass and fail semantics, pull-request state effects and exit statuses. The old adapter stays reachable until its stage is fully cut over (devtools ADR-009 lineage).</p></div>
+      <div class="" data-appear="2" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--warn);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Three named rollbacks</b> — adapter flip (no re-run), bounded stage re-queue (fail-closed to triage when exhausted), phase return on a failed gate.</p></div>
+      <div class="" data-appear="3" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--good);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Same tests unless proven broken</b> — divergence only as a documented, separately reviewed fix.</p></div>
+      <div class="" data-appear="3" style="display:flex;gap:16px;"><div style="width:12px;height:12px;border-radius:50%;background:var(--amber);margin-top:7px;flex:none;"></div><p style="font-size:16.5px;line-height:1.5;color:var(--ink2);"><b>Staff sign-off is required</b> — the four AI reviewers (Marcus, Priya, Lin, Dana) — the persona panel from sheet 3 — will review the design before any cutover.</p></div>
     </div>
   </div></div>`},
 
 /* 10 — 09 · The case */
-{label:"10 09 · The case", steps:4, html:`<div class="z"><span class="label">09 · The case</span>
+{label:"10 09 · The case", steps:4, html:`<div class="z"><span class="label">10 · The case</span>
   <h2 style="font-size:50px;">What the change buys, <em>and which problems it addresses</em></h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border-top:2px solid var(--ink);">
     <div style="padding:22px 40px 0 0;border-right:1px dashed var(--line);">
-      <div class="label" style="color:var(--good);margin-bottom:16px;">Buys</div>
+      <div class="label" style="color:var(--good);margin-bottom:16px;">Intended gains — unmeasured until Phase 2</div>
       <div style="display:flex;flex-direction:column;gap:14px;">
         <div class="" data-appear="1" style="display:flex;gap:16px;"><div style="font-size:30px;color:var(--good);line-height:1;">✓</div><p style="font-size:17px;line-height:1.5;color:var(--ink2);">One tested epic-merge instead of N independent main-merges — the test-and-review run happens once per epic.</p></div>
         <div class="" data-appear="2" style="display:flex;gap:16px;"><div style="font-size:30px;color:var(--good);line-height:1;">✓</div><p style="font-size:17px;line-height:1.5;color:var(--ink2);">Queue-native workers on machines you own — no Actions restrictions, no forced registration path.</p></div>
@@ -339,7 +353,7 @@ const slides=[
     <div style="padding:22px 0 0 40px;">
       <div class="label" data-appear="1" style="color:var(--warn);margin-bottom:16px;">Addresses</div>
       <div style="display:flex;flex-direction:column;gap:14px;">
-        <div class="" data-appear="1" style="display:flex;gap:16px;"><div style="font-size:30px;color:var(--warn);line-height:1;">—</div><p style="font-size:17px;line-height:1.5;color:var(--ink2);"><b>Watcher re-filing</b> — the fix is built (warp#26128); this epic lands it.</p></div>
+        <div class="" data-appear="1" style="display:flex;gap:16px;"><div style="font-size:30px;color:var(--warn);line-height:1;">—</div><p style="font-size:17px;line-height:1.5;color:var(--ink2);"><b>Watcher re-filing</b> — the fix is PR #4419 under the campaign; this research documents it.</p></div>
         <div class="" data-appear="2" style="display:flex;gap:16px;"><div style="font-size:30px;color:var(--warn);line-height:1;">—</div><p style="font-size:17px;line-height:1.5;color:var(--ink2);"><b>Smoke-stage wall time</b> — Phase 2 measures how much is duplicated work.</p></div>
         <div class="" data-appear="3" style="display:flex;gap:16px;"><div style="font-size:30px;color:var(--warn);line-height:1;">—</div><p style="font-size:17px;line-height:1.5;color:var(--ink2);"><b>Stuck pull requests with no triage path</b> — Phase 1 names each one with its recovery.</p></div>
         <div class="" data-appear="4" style="display:flex;gap:16px;"><div style="font-size:30px;color:var(--warn);line-height:1;">—</div><p style="font-size:17px;line-height:1.5;color:var(--ink2);"><b>Auto-raised tickets with no owner</b> — the staff-executor role gets written down.</p></div>
@@ -348,7 +362,7 @@ const slides=[
   </div></div>`},
 
 /* 11 — 10 · Timeline */
-{label:"11 10 · Timeline", steps:3, html:`<div class="z"><span class="label">10 · Timeline</span>
+{label:"11 10 · Timeline", steps:3, html:`<div class="z"><span class="label">11 · Timeline</span>
   <h2 style="font-size:50px;">Gates, not dates. <em>You hold the switch.</em></h2>
   <svg viewBox="0 0 1420 420" style="width:100%;height:420px;margin-top:30px;">
     <path d="M 60 210 H 1360" stroke="#E2E5EC" stroke-width="12" stroke-linecap="round"/>
@@ -356,7 +370,7 @@ const slides=[
     <g font-family="Manrope,sans-serif" text-anchor="middle" font-weight="800">
       <g class="" data-appear="1"><circle cx="320" cy="210" r="16" fill="#F59E0B"/><text x="320" y="150" font-size="24" fill="#111827" font-family="Fraunces,serif" font-weight="600">Phase 1</text><text x="320" y="262" font-size="14" fill="#6B7280">current-state map</text><text x="320" y="284" font-size="12.5" fill="#B45309">gate 1 — owner approval</text></g>
       <g class="" data-appear="2"><circle cx="730" cy="210" r="16" fill="#F59E0B"/><text x="730" y="150" font-size="24" fill="#111827" font-family="Fraunces,serif" font-weight="600">Phase 2</text><text x="730" y="262" font-size="14" fill="#6B7280">duplication + queue-time experiments</text><text x="730" y="284" font-size="12.5" fill="#B45309">gate 2 — owner approval</text></g>
-      <g class="" data-appear="3"><circle cx="1140" cy="210" r="16" fill="#F59E0B"/><text x="1140" y="150" font-size="24" fill="#111827" font-family="Fraunces,serif" font-weight="600">Phase 3</text><text x="1140" y="262" font-size="14" fill="#6B7280">the two designs and the transition</text><text x="1140" y="284" font-size="12.5" fill="#B45309">final gate — the owner decides</text></g>
+      <g class="" data-appear="3"><circle cx="1140" cy="210" r="16" fill="#F59E0B"/><text x="1140" y="150" font-size="24" fill="#111827" font-family="Fraunces,serif" font-weight="600">Phase 3</text><text x="1140" y="262" font-size="14" fill="#6B7280">the two designs and the transition</text><text x="1140" y="284" font-size="12.5" fill="#B45309">gate 3 — the owner decides</text></g>
     </g>
     <g fill="none" stroke="#DC2626" stroke-width="3">
       <path d="M 716 190 C 660 110, 420 110, 334 186" stroke-dasharray="7 7"/><path d="M 346 172 L 332 188 L 350 190"/>
@@ -364,30 +378,29 @@ const slides=[
     </g>
     <text x="525" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626" font-family="Manrope,sans-serif">if gate 2 fails → back to Phase 1</text>
     <text x="935" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626" font-family="Manrope,sans-serif">if gate 3 fails → back to Phase 2</text>
-    <text x="710" y="380" text-anchor="middle" font-size="13.5" fill="#6B7280" font-family="Manrope,sans-serif" font-weight="600">Costs and schedules are the owner's — no commitments beyond the gates.</text>
+    <text x="710" y="380" text-anchor="middle" font-size="13.5" fill="#6B7280" font-family="Manrope,sans-serif" font-weight="600">Costs and schedules are the owner's — no commitments beyond the gates. The ticket triage stops after this batch, so review capacity stays free for the research.</text>
   </svg></div>`},
 
 /* 12 — 11 · The ask */
-{label:"12 11 · The ask", steps:3, html:`<div class="z"><span class="label">11 · The ask</span>
-  <h2 style="font-size:62px;line-height:1.05;max-width:1200px;">Decision requested: <em>approve Phase 1</em> and the gated plan.</h2>
+{label:"12 11 · The ask", steps:3, html:`<div class="z"><span class="label">12 · The ask</span>
+  <h2 style="font-size:62px;line-height:1.05;max-width:1200px;">Decision requested: <em>approve Phase 1,</em> the gated plan, the EPIC rubric and its activation.</h2><p style="font-size:19px;line-height:1.5;color:var(--ink2);margin-top:16px;max-width:1100px;">This does not approve either design; both return at gate 3.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:38px;">
     <div class="card" data-appear="1" style="padding:28px 30px;">
       <div class="label" style="color:var(--good);">If approved</div>
       <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;">
-        <div style="display:flex;gap:14px;"><div style="width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:15px;">1</div><p style="font-size:16px;line-height:1.5;color:var(--ink2);">The <b>merge-train-architecture</b> repository lands — src/, docs/, research/, tests/.</p></div>
+        <div style="display:flex;gap:14px;"><div style="width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:15px;">1</div><p style="font-size:16px;line-height:1.5;color:var(--ink2);">The <b>merge-train-architecture</b> repository lands — docs/ and research/ first; src/ and tests/ arrive with Phase 3.</p></div>
         <div style="display:flex;gap:14px;"><div style="width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:15px;">2</div><p style="font-size:16px;line-height:1.5;color:var(--ink2);">Phase 1 agents map every stage, check, shard and stuck state from source.</p></div>
         <div style="display:flex;gap:14px;"><div style="width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:15px;">3</div><p style="font-size:16px;line-height:1.5;color:var(--ink2);">Findings return as a gate-1 presentation with Marcus, Priya, Lin and Dana's review recorded.</p></div>
       </div>
     </div>
     <div class="" data-appear="2" style="background:#111827;color:#F5F6F8;border-radius:18px;padding:28px 30px;">
       <div class="label" style="color:#F59E0B;">If deferred</div>
-      <p style="font-size:16.5px;line-height:1.55;color:#D1D5DB;margin-top:16px;">Nothing starts. The campaign still finishes its batch and parks — 11 re-enqueued, 4 merged, the duplicate fix in review.</p>
+      <p style="font-size:16.5px;line-height:1.55;color:#D1D5DB;margin-top:16px;">Nothing starts. The campaign still finishes its batch and parks — 10 re-enqueued, 4 merged, the duplicate fix in review.</p>
       <div class="label" style="color:#9CA3AF;margin-top:22px;">Two honest notes</div>
       <p style="font-size:14.5px;line-height:1.5;color:#9CA3AF;margin-top:8px;">Repository creation waits on the hourly GitHub rate limit. The talk track is written; the voice is not yet produced — it needs an ElevenLabs key.</p>
     </div>
   </div>
   <div class="display" data-appear="3" style="font-size:32px;font-style:italic;color:var(--mut);margin-top:38px;">The switch is yours.</div></div>`},
-
 ];
 
 const SLIDE_SECONDS=[0, 0,75,75,75,60,60,60,75,60,60,60,75];

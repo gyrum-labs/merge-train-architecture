@@ -5,7 +5,7 @@ Companion to the presentation deck (`merge-train-architecture-plan.pptx`).
 
 ## Why this research exists
 
-The 2026-12-17/18 campaign triaged all 758 merge-train tickets to exhaustion and measured the real pipeline end to end while re-signing stalled PRs through it. What that produced — and what no existing document provides — is empirical knowledge of a pipeline that has never been mapped: two test layers running in different places (review-time smoke locally, 98–190s per pass; CI-required checks as shard sets — bash-tests at 24 shards — on the self-hosted runners), a persona verdict layer that takes ~3 seconds per call, stuck states with no written triage paths, and a watcher re-filing failure that manufactured ~15 duplicate tickets per hour (fix built: warp#26128).
+The 2026-12-17/18 campaign triaged all 758 merge-train tickets to exhaustion and measured the real pipeline end to end while re-signing stalled PRs through it. What that produced — and what no existing document provides — is empirical knowledge of a pipeline that has never been mapped: two test layers running in different places (review-time smoke locally, 98–190s per pass; CI-required checks as shard sets — bash-tests at 24 shards — on the self-hosted runners), a persona verdict layer that takes ~3 seconds per call, stuck states with no written triage paths, and a watcher re-filing failure that manufactured up to 8 new refused-class tickets per hour (fix built: warp#26128).
 
 The operator's own testimony on GitHub Actions: *"the GitHub Actions version was very quick to put together but it's a real pain to sort"* — recorded as primary evidence for the replacement study.
 
@@ -79,7 +79,7 @@ Gate: design docs + final presentation; the operator decides on implementation.
 ## Issues this resolves
 
 - Watcher re-filing flooding the queue (warp#26128 fix lands via this epic's review).
-- Smoke-stage wall time dominating reviews (90–190s vs 3s verdicts — Phase 2 quantifies the dedup opportunity).
+- Smoke-stage wall time dominating reviews (112–393 s vs 3s verdicts — Phase 2 quantifies the dedup opportunity).
 - Stuck PRs with no triage path — Phase 1 names every one.
 - Auto-raised tickets with no defined owner — the staff-executor contract gets written down.
 
@@ -142,7 +142,7 @@ Gate: design docs + final presentation; the operator decides on implementation.
 
 ### Campaign warp#26100 (finish batch, then park — operator call)
 - [x] Triage of all 758 merge-train tickets → 322 distinct PRs; 297-entry decision list
-- [x] 41 stale tickets cancelled (audited)
+- [x] 40 stale tickets cancelled (audited)
 - [x] 10 PRs re-enqueued (4 merged: #3427 #3493 #3939 #4005; 2 in train #4009 #4047; 4 more queued)
 - [x] Structural tickets filed: warp#26128 (dedup fix — implemented, IN REVIEW PR #4419, 3rd pass), warp#26298 (branch-meta), warp#26299 (changelog-recorder), warp#26346 (shellcheck -x hang)
 - [x] Playbook PR gyrum-playbooks#178 (draft, complete) — review pending
