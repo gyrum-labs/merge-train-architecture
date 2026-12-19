@@ -1,0 +1,82 @@
+devtools	4056	DIRTY
+devtools	4100	red-checks(structural+bash-tests)
+devtools	4108	red-checks(structural+bash-tests)
+devtools	4169	red-checks(structural+bash-tests)
+devtools	4170	red-checks(structural+bash-tests)
+devtools	4173	red-checks(structural+bash-tests)
+devtools	4175	red-checks(structural+bash-tests)
+devtools	3466	state=OPEN mergeState=BEHIND review=REVIEW_REQUIRED rollup=empty — approval lost
+devtools	3642	state=OPEN mergeState=BEHIND review=CHANGES_REQUESTED rollup=empty — changes req
+devtools	3970	state=OPEN mergeState=DIRTY review=REVIEW_REQUIRED rollup=empty — real merge con
+devtools	3999	state=OPEN mergeState=BEHIND review=APPROVED rollup has FAILURE (light / changed
+devtools	4013	state=OPEN mergeState=DIRTY review=APPROVED rollup=all-green — real merge confli
+devtools	4019	state=OPEN mergeState=DIRTY review=APPROVED rollup=empty — real merge conflict; 
+devtools	4026	state=OPEN mergeState=DIRTY review=APPROVED rollup=empty — real merge conflict; 
+devtools	3961	SKIP-ALREADY-RED: OPEN APPROVED BEHIND but 3 completed-FAILED (bash-tests structural-checks shard1+2)
+devtools	3976	SKIP-ALREADY-RED: OPEN APPROVED BEHIND but 3 completed-FAILED (bash-tests structural-checks shard2)
+devtools	3979	SKIP-ALREADY-RED: OPEN APPROVED BEHIND but 5 completed-FAILED (bash-tests structural-checks shards)
+devtools	3984	SKIP-ALREADY-RED: OPEN APPROVED BEHIND but 3 completed-FAILED (bash-tests structural-checks)
+devtools	3995	SKIP-ALREADY-RED: OPEN APPROVED BEHIND but 4 completed-FAILED (bash-tests structural-checks shard3+4)
+devtools	3997	SKIP-ALREADY-RED: OPEN APPROVED BEHIND but 1 completed-FAILED (light/changed-tests)
+devtools	4097	FAILED-REVIEW: update-branch ok; complete-pr refused REFUSE/evidence_unverified (warp#15918 shape); re-si
+devtools	4158	FAILED-REVIEW: update-branch ok; refusal REFUSE/evidence_unverified; re-sign -> 1 approve / 2 CHANGES_REQ
+devtools	3932	FAILED-REVIEW: update-branch ok; refusal REFUSE/evidence_unverified; re-sign -> 0 approve / 2 CHANGES_REQ
+devtools	2800	SKIP: state=MERGED (not OPEN), reviewDecision=REVIEW_REQUIRED
+devtools	3399	SKIP: state=MERGED (not OPEN), reviewDecision=APPROVED
+devtools	3503	SKIP: reviewDecision=CHANGES_REQUESTED (state=OPEN)
+devtools	3529	SKIP: reviewDecision=CHANGES_REQUESTED (state=OPEN)
+devtools	3642	SKIP: reviewDecision=CHANGES_REQUESTED (state=OPEN)
+devtools	3506	SKIP: new failure after update-branch: light / shellcheck COMPLETED/FAILURE — genuinely red chec
+devtools	2729	FAILED-REVIEW: gyrum-review-pr re-sign ran (senior APPROVED) but gyrum-general CHANGES_REQUESTED — real f
+devtools	3409	FAILED-REVIEW: gyrum-review-pr re-sign: 0 approve / 2 reject (general+senior CHANGES_REQUESTED) — real fi
+devtools	3486	FAILED-REVIEW: pre-review structural refusal: .changelog/fragments/3486.json does not match validated PR 
+devtools	4008	FAILED-REVIEW: review-pr head-sync created local commit ff19eeb7 whose push was refused by pre-push hook 
+devtools	4044	FAILED-REVIEW: review-pr head-sync push refused by pre-push hook — hand-written branch-meta is refused (b
+devtools	4050	FAILED-REVIEW: review-pr head-sync push refused by pre-push hook — hand-written branch-meta is refused (b
+devtools	2321	FAILED-REVIEW: review-pr head-sync push refused by pre-push hook — hand-written branch-meta wall (same as
+warp	2079	FAILED-REVIEW: senior CHANGES_REQUESTED at 99952134 — release_reconcile_failed_revision caps at 100 runs, older releases permanently unrepairable (content finding)
+warp	2081	FAILED-REVIEW: 0/2 at c72a3ed0 — jobs-payload attempt not cross-checked against observation (AC6/AC8 gap); contract doc contradicts runbook (content finding)
+devtools	4046	FAILED-REVIEW: --blocked-limit double-spend across restarts (senior finding, content)
+devtools	4054	FAILED-REVIEW: torn-but-parseable journal records trusted as verified (senior finding, content)
+devtools	3447	FAILED-REVIEW: .github/** path-policy hole (0/2 tally veto stood despite self-withdrawn finding)
+devtools	3497	FAILED-REVIEW: dropped carrier note for merged carriers (1-approve/1-reject -> zero-rejection veto warp#14846)
+devtools	3230	STRUCTURALLY-STUCK: unticketed changelog recorder refused by pre-review changelog-fragment gate (needs author/structural fix)
+devtools	3676	SKIP: red light/changed-tests on stale branch — retry-after-update candidate
+devtools	4075	FINDINGS: senior — workflow raise described in ticket absent from diff at new head; cited CI proof stale (evidence-vs-diff mismatch)
+devtools	3857	FINDINGS: real persona findings at fresh head (evidence did not survive exact-head re-evaluation)
+devtools	3934	FINDINGS: docs contradict parser-verified behavior (evidence-vs-diff mismatch)
+devtools	3987	FINDINGS: real persona findings at fresh head
+devtools	4000	FINDINGS: general veto — gh-shim via bash function can't prove gh-independence (test/drain-automerge-report-failure.test.sh:117-139)
+devtools	4002	FINDINGS: general veto — docs cite next-claimable sub-verb the auto-pick code doesn't dispatch (docs/gyrum-warp-fresh-machine.md:31)
+devtools	4011	REVIEW-FAILED: ladder-exhausted warp#18336 — 1 approve + 1 no-blocking-defects comment = 1/2; operator ruling may apply per warp#17394
+devtools	4043	FINDINGS: senior hard veto — isDiagramClass substring false-match (language-modmap-extra vs language-modmap) renders fences unhighlighted, violates AC9; needs regression test (content fix)
+devtools	4052	ADVISORY-LADDER: senior exhausted verdict ladder into formal comment, 1/2 approvals — advisory finding (test/merge-train-pin.test.sh:381 wrong outcome assert); retry re-sign candidate
+devtools	3700	FINDINGS: redaction regex over-matches non-credential URLs (general persona finding, content)
+devtools	3713	FINDINGS: Refs/Part-of directives regressed inside managed history blocks (general persona finding, content)
+devtools	3497	SKIP: CHANGES_REQUESTED at fresh head (prior wave finding stands — dropped carrier note)
+devtools	3734	STRUCTURALLY-STUCK: owning ticket warp#20904 status=blocked with blocked_by items; ownership gate aborts review, claim 409s — needs blocker tickets to ship first
+devtools	3676	PROVIDER-DEAD: review pre-flight failed, providers balance/auth-dead — retry candidate when provider fleet restored
+devtools	4095	PROVIDER-DEAD: review pre-flight failed, providers balance/auth-dead — retry candidate when provider fleet restored
+devtools	4144	NOT-ATTEMPTED: provider fleet died before review — retry candidate
+devtools	4182	NOT-ATTEMPTED: provider fleet died before review — retry candidate
+devtools	4184	NOT-ATTEMPTED: provider fleet died before review — retry candidate
+devtools	4186	NOT-ATTEMPTED: provider fleet died before review — retry candidate
+warp	2082	ADVISORY-LADDER: 1/2 — senior APPROVED, general advisory comment (test asserts helper not call sites; rc=124 leaves pass unobserved) — retry candidate
+warp	2091	FINDINGS: 0/2 CHANGES_REQUESTED — cache-fill race contradicts Race-safety AC; cache-hit skips overlay refresh + silent type assertion httpapi.go:1107 makes feature silent no-op (content fixes)
+warp	2092	PROVIDER-DEAD: never reviewed, all routes balance/auth-dead twice — retry candidate
+devtools	3676	SKIP-FAILED-CHECK: changed-tests FAILURE at fresh head 47e08af9 after update-branch + re-check (head-scoped rollup)
+devtools	4060	FINDINGS: doc-truth gate (warp#709) fails pre-persona — CLAUDE.md:1015 cites warp#13205 which doesn't exist; fix = drop or ignore-next annotate (trivial content fix)
+devtools	4061	CLEANEST-RE-SIGN-CANDIDATE: fully green structurally (doc-truth, mutation-score 2/4, regression-fixture strong); one re-run at restored funding self-enqueues
+devtools	4036	FINDINGS: general CHANGES_REQUESTED x2 — trust-boundary-gate.sh:171/186 whole-corpus substring classification drops appended privilege grants (carried-record attribution bug)
+devtools	4188	FINDINGS: senior CHANGES_REQUESTED x2 — stale-pr-reaper-cron.yml:128 --supersede appended unconditionally bypassing apply gate; GH_TOKEN guard only inside apply branch (fail-closed gap)
+devtools	4191	FINDINGS: general CHANGES_REQUESTED x2 — slack_test step missing checkout_only gate; checkout_only mode can never reach clone steps (fleet pulse cron)
+devtools	4041	FINDINGS: 0/2 — hermetic harness jq version axis asymmetric: ci.yml sets GYRUM_HERMETIC_JQ_DIR not GYRUM_HERMETIC_PINNED_JQ; matrix arm leaks host jq into ambient arm
+devtools	4091	FINDINGS: senior approved, general blocked — apply-deploy-shape.sh:270 soft-fails push-URL derivation (return 0), bypassing fail-closed side-file contract (CHANGES_REQUESTED on record)
+devtools	4095	FINDINGS: 0/2 — deployable:false only conditions classify step; ci.yml emitter scan unreachable; || true-guarded negative controls can silently degrade
+devtools	4184	SKIP: DIRTY with real merge conflicts at evidence time — needs author conflict resolution
+devtools	4193	FINDINGS: persona veto — credential reuse
+devtools	4061	FINDINGS: persona veto — schema-version contradiction (prior doc-truth finding also stands)
+devtools	4067	FINDINGS: persona veto — lease-teardown semantics double-reject
+devtools	4088	FINDINGS: persona veto — ruling-quorum status contract
+devtools	4078	FINDINGS: persona veto — golden-test comment contradicts code
+devtools	4060	LADDER-EXHAUSTED: senior COMMENT-no-verdict through both ladder levels (1/2) — content clean, retry candidate
